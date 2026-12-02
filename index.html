@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com;">
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <title>Пекарня у Айгули</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="1">
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__left">
+        <div class="header-contacts">
+          <span class="hc-line">📍 г. Сибай, Зилаирское шоссе, 13а</span>
+          <span class="hc-line">📍 г. Сибай, ул. Аккулова, 2/1</span>
+          <a class="hc-link" href="tel:+79227718862">📞 8 922 771-88-62</a>
+          <a class="hc-link" href="mailto:karimova.ayg@yandex.ru">✉ karimova.ayg@yandex.ru</a>
+        </div>
+      </div>
+      <h1 class="logo">Пекарня у Айгули</h1>
+      <nav class="nav">
+        <button class="nav__btn" onclick="openAuth()">Войти</button>
+        <a href="checkout.html" class="cart-btn">
+          🛒 Корзина (<span id="cart-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="banner">
+      <div class="container">
+        <h2>Свежая выпечка каждый день</h2>
+        <p>Свежая выпечка и горячий кофе студентов, жителей и гостей города!!</p>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <div class="category-filters" id="category-filters"></div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="container">
+        <div class="grid" id="product-grid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer">
+    <div class="container">
+      <div class="footer__name">Пекарня у Айгули</div>
+      <div class="footer__row">
+        <span>📍 г. Сибай, Зилаирское шоссе, 13а</span>
+        <span>📍 г. Сибай, ул. Аккулова, 2/1</span>
+        <span>Ежедневно 8:00–20:00</span>
+      </div>
+      <div class="footer__row">
+        <a href="tel:+79227718862">📞 8 922 771-88-62</a>
+        <a href="mailto:karimova.ayg@yandex.ru">✉ karimova.ayg@yandex.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-auth" onclick="closeAuth()">&times;</span>
+      <h3>Вход по номеру телефона</h3>
+      <input type="tel" id="phone-input" placeholder="+7 (999) 123-45-67" maxlength="16">
+      <button id="send-code-btn" disabled>Получить код</button>
+      <div id="code-step" style="display:none; margin-top: 1rem;">
+        <p>Код из SMS (демо): <strong id="demo-code"></strong></p>
+        <input type="text" id="code-input" placeholder="Введите код" maxlength="4">
+        <button id="verify-code-btn">Подтвердить</button>
+        <p id="attempts-info"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

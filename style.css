@@ -1,0 +1,216 @@
+﻿:root {
+  --bg: #fffaf0;
+  --text: #333;
+  --accent: #c05621;
+  --accent-light: #f6d3b0;
+  --card-bg: #fff;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 1rem; }
+
+/* Шапка: три колонки, название всегда по центру */
+.header { background: var(--accent); color: white; padding: 1rem 0; }
+.header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+.header__left { justify-self: center; }
+
+/* Контакты в шапке: два адреса, под ними телефон и почта */
+.header-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  color: white;
+}
+
+.header-contacts .hc-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.header-contacts .hc-link:hover { text-decoration: underline; }
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 4rem;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.35);
+}
+.nav { justify-self: center; display: flex; align-items: center; gap: 0.8rem; }
+.nav__btn { background: none; border: 1px solid white; color: white; padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 6px; font-size: 2rem; }
+.cart-btn { display: flex; align-items: center; gap: 0.5rem; color: white; text-decoration: none; font-weight: bold; font-size: 2rem; white-space: nowrap; }
+.back-link { color: white; text-decoration: none; font-size: 1.1rem; }
+
+/* Баннер */
+.banner {
+  /* Запасной вариант: тёплый градиент печи (виден, даже если картинка не распознается) */
+  background: linear-gradient(160deg, #3a2314 0%, #8a4b1f 55%, #c98a4b 100%);
+  /* Основной вариант: картинка вшита в файл, интернет не нужен */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)),
+    url('banner.jpg') center/cover no-repeat;
+  color: white;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.banner h2, .banner p { text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5); }
+.banner h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.banner p { font-size: 2.4rem; max-width: 900px; margin: 0 auto; line-height: 1.35; }
+
+/* Фильтры категорий */
+.category-filters { display: flex; overflow-x: auto; gap: 0.5rem; padding-bottom: 0.5rem; }
+.filter-btn { flex-shrink: 0; padding: 0.5rem 1rem; border: none; border-radius: 20px; background: var(--accent-light); cursor: pointer; font-size: 1rem; }
+.filter-btn.active { background: var(--accent); color: white; }
+
+/* Сетка товаров */
+.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 2px 8px var(--shadow); transition: transform 0.2s; }
+.card:hover { transform: translateY(-4px); }
+
+/* Иконки товаров — увеличенные */
+.emoji-block {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  border-radius: 14px;
+  background: var(--accent-light);
+}
+.card h3 { margin: 0.5rem 0; font-size: 1.1rem; }
+.price { font-weight: bold; color: var(--accent); margin: 0.5rem 0; }
+.btn-add { background: var(--accent); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+
+/* Корзина */
+.cart-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+.cart-item-name { font-size: 1.05rem; }
+.cart-item-right { display: flex; align-items: center; gap: 0.7rem; margin-left: auto; }
+.cart-item-price { font-weight: bold; color: var(--accent); white-space: nowrap; }
+
+.cart-item-controls button {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--accent); background: #fff; color: var(--accent);
+  font-size: 1.1rem; cursor: pointer; line-height: 1;
+}
+.cart-item-controls button:hover { background: var(--accent-light); }
+
+.cart-item-controls button { background: var(--accent-light); border: none; cursor: pointer; margin: 0 0.2rem; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; }
+.btn-remove {
+  background: #d9534f;
+  color: white;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-remove:hover { background: #c0392b; }
+.btn-clear {
+  background: none;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+  margin-left: 0.8rem;
+  transition: background 0.15s;
+}
+.btn-clear:hover { background: #fdecea; }
+.cart-total { text-align: right; font-size: 1.3rem; font-weight: bold; margin-top: 1rem; }
+#order-btn { background: var(--accent); color: white; border: none; padding: 0.8rem 2rem; border-radius: 6px; cursor: pointer; margin-top: 1rem; }
+#order-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Форма заказа */
+form label { display: block; margin: 1rem 0 0.5rem; }
+form input, form select, form textarea { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 4px; }
+button[type="submit"] { background: var(--accent); color: white; border: none; padding: 0.8rem 2rem; border-radius: 6px; cursor: pointer; margin-top: 1rem; }
+
+/* Кнопка-ссылка (экран успеха) */
+.btn { display: inline-block; background: var(--accent); color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none; margin-top: 1rem; }
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .category-filters { justify-content: flex-start; }
+  .logo { font-size: 2.3rem; }
+  .header__inner { grid-template-columns: auto 1fr auto; }
+  .header-contacts { font-size: 0.7rem; }
+  .logo { text-align: left; }
+}
+
+/* Модальное окно */
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+.modal-content { background: white; margin: 10% auto; padding: 2rem; border-radius: 10px; width: 90%; max-width: 400px; position: relative; color: var(--text); }
+.close-auth { position: absolute; top: 10px; right: 15px; font-size: 1.8rem; cursor: pointer; }
+.modal-content input, .modal-content button { display: block; width: 100%; margin: 0.5rem 0; padding: 0.6rem; }
+.modal-content button { background: var(--accent); color: white; border: none; border-radius: 6px; cursor: pointer; }
+.modal-content button:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Пагинация каталога */
+.pagination { display: flex; justify-content: center; gap: 0.6rem; margin-top: 2rem; }
+.page-btn {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: transform 0.2s;
+}
+.page-btn:hover { transform: translateY(-2px); }
+.page-btn.active { background: var(--accent); color: white; }
+
+/* Вес товаров */
+.card-weight { font-size: 0.9rem; color: #8a7a6b; margin: 0.3rem 0; }
+.weight-note { font-size: 0.85rem; color: #8a7a6b; margin: 0.4rem 0; }
+.price-by-weight { font-size: 1rem; }
+.cart-total-weight { text-align: right; color: #8a7a6b; margin-top: 0.3rem; }
+.cart-item-name { max-width: 55%; }
+
+/* Подвал с контактами */
+.footer {
+  background: #4a2c17;
+  color: #f3e5d8;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+.footer__name {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 0.3rem;
+}
+.footer__row a { color: #ffd9b3; text-decoration: none; }
+.footer__row a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .header__inner { gap: 0.6rem; }
+  .header-contacts { font-size: 1rem; }
+  .nav__btn { font-size: 1.1rem; padding: 0.4rem 0.8rem; }
+  .cart-btn { font-size: 1.1rem; }
+  .banner p { font-size: 1.4rem; }
+}
