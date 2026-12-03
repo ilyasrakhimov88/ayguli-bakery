@@ -213,4 +213,75 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
   .nav__btn { font-size: 1.1rem; padding: 0.4rem 0.8rem; }
   .cart-btn { font-size: 1.1rem; }
   .banner p { font-size: 1.4rem; }
+}/* ===== Адаптация под мобильные (до 768px) ===== */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container,
+  .header__inner {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+  }/* ===== Мобильная адаптация (до 768px) ===== */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container,
+  .header__inner {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .header__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .header-contacts {
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .logo {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .banner h2 {
+    font-size: 20px;
+  }
 }
+
+
+  
