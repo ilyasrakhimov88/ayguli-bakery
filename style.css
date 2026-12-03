@@ -276,3 +276,10 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
   
   .banner h2 { font-size: 20px; }
 }
+.header-schedule {
+  margin: 0 14px;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+}
+
