@@ -279,7 +279,7 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
 .header-schedule {
   margin: 0 14px;
   font-size: 14px;
-  color: #333;
+  color: #F0EAD6;
   white-space: nowrap;
 }
 
