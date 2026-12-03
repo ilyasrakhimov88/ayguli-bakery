@@ -232,24 +232,7 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
     padding-left: 12px;
     padding-right: 12px;
   }/* ===== Мобильная адаптация (до 768px) ===== */
-  @media (max-width: 768px) {
-
-
-  /* а в самый конец, перед закрывающей скобкой, добавь это: */
-
-  .header {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
-  .nav,
-  .cart-btn {
-    position: static !important;
-  }
-}   /* ← это та самая закрывающая скобка медиазапроса */
-
+ /* ===== Мобильная адаптация (до 768px) ===== */
 @media (max-width: 768px) {
   html, body {
     max-width: 100%;
@@ -267,6 +250,18 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
     box-sizing: border-box;
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .header {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .nav,
+  .cart-btn {
+    position: static !important;
   }
 
   .header__inner {
@@ -300,6 +295,3 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
     font-size: 20px;
   }
 }
-
-
-  
