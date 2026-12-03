@@ -295,3 +295,8 @@ button[type="submit"] { background: var(--accent); color: white; border: none; p
     font-size: 20px;
   }
 }
+@media (max-width: 768px) {
+  body {
+    background: red !important;
+  }
+}
